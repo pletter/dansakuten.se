@@ -22,13 +22,19 @@
             fbq('track', eventName, { content_name: contentName }, { eventID: eventId });
         }
 
+        // Without IP, Meta needs the pixel's _fbp/_fbc cookie to accept a
+        // server event. No cookie (pixel blocked) = nothing to match, so skip.
+        var fbp = cookie('_fbp');
+        var fbc = cookie('_fbc');
+        if (!fbp && !fbc) return;
+
         var body = JSON.stringify({
             event_name: eventName,
             event_id: eventId,
             url: location.href,
             content_name: contentName,
-            fbp: cookie('_fbp'),
-            fbc: cookie('_fbc'),
+            fbp: fbp,
+            fbc: fbc,
             test_event_code: testCode || undefined
         });
 
