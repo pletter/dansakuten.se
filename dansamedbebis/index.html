@@ -35,7 +35,7 @@
             margin-left: calc(50% - min(50vw, 500px));
             object-fit: cover;
             object-position: 50% 35%;
-            filter: grayscale(1);
+            /*    filter: grayscale(1); */
         }
 
         .faq details {
@@ -97,8 +97,13 @@
         }
 
         .wavy-svg text {
-            font-size: 60px;
+            font-size: 56px;
             font-family: 'Aegean', sans-serif;
+            fill: #c18de1;
+        }
+
+        .wavy-svg text.shadow {
+            fill: #cced0c;
         }
 
         .intro {
@@ -156,11 +161,14 @@
 <body>
     <header>
         <a href="/" style="text-decoration: none;">
-            <svg class="wavy-svg" width="500" height="150" viewBox="0 0 400 150">
-                <path id="curve" d="M0,80 Q50,65 100,80 Q150,95 200,80 Q250,65 300,80 Q350,95 400,90"
+            <svg class="wavy-svg" width="600" height="150" viewBox="0 0 600 150">
+                <path id="curve" d="M0,80 Q75,62 150,80 Q225,98 300,80 Q375,62 450,80 Q525,98 600,80"
                     fill="transparent" />
+                <text class="aegean-font shadow" dy="15" text-anchor="middle" transform="translate(2,2)">
+                    <textPath href="#curve" startOffset="50%">Dansa med bebis</textPath>
+                </text>
                 <text class="aegean-font" dy="15" text-anchor="middle">
-                    <textPath href="#curve" startOffset="50%">Dansakuten</textPath>
+                    <textPath href="#curve" startOffset="50%">Dansa med bebis</textPath>
                 </text>
             </svg>
         </a>
@@ -233,7 +241,9 @@
 
             <p><i>Liiite</i> otåligt.</p>
 
-            <p>Jag längtar efter att få höra <a href="">Miss Elliot</a> någon annanstans än i mitt huvud (→ i
+            <p>Jag längtar efter att få höra <a
+                    href="https://www.youtube.com/watch?v=phmelzh0VJc&list=RDphmelzh0VJc">Miss Elliot</a>
+                någon annanstans än i mitt huvud (→ i
                 danssalen!!).</p>
 
             <p>Och jag har ju faktiskt länge drömt om att hålla i min <span
@@ -246,7 +256,7 @@
                 <i>Dansa med bebis!</i>
             </p>
 
-            <svg viewBox="0 0 800 200" xmlns="http://www.w3.org/2000/svg">
+            <svg viewBox="0 58 800 142" xmlns="http://www.w3.org/2000/svg">
                 <path d="M50,100
                      Q100,25 150,100
                      Q200,175 250,100
@@ -290,7 +300,8 @@
         </div>
 
         <div class="white" style="font-size: 1.3em; line-height: 1.6em;">
-            <p>Vi kommer att dansa vid 5 tillfällen i <a href="">Hälsostudion i Gröndal</a>! Vi har en dryg timme på oss
+            <p>Vi kommer att dansa vid 5 tillfällen i <a href="https://maps.app.goo.gl/yeVMkey2pTsSFHd27">Hälsostudion i
+                    Gröndal</a>! Vi har en dryg timme på oss
                 för att
                 säkerställa
                 att det finns utrymme att få komma in i kroppen även om ett blöjbyte skulle komma emellan.</p>
