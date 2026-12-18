@@ -67,6 +67,43 @@
             margin: 0.8em 0 0 1.2em;
         }
 
+        .interest-form {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 1em 0 0 1.2em;
+        }
+
+        .interest-form[hidden] {
+            display: none;
+        }
+
+        .interest-form input,
+        .interest-form button {
+            font: inherit;
+            font-size: 0.9em;
+            padding: 10px 14px;
+            border: 1px solid black;
+            border-radius: 0;
+        }
+
+        .interest-form input {
+            flex: 1 1 200px;
+            min-width: 0;
+        }
+
+        .interest-form button {
+            background: black;
+            color: white;
+            cursor: pointer;
+        }
+
+        .interest-form button:hover {
+            background: #c18de1;
+            border-color: #c18de1;
+            color: black;
+        }
+
         a {
             color: black;
             transition: 0.3s;
@@ -161,7 +198,7 @@
         !function (f, b, e, v, n, t, s) {
             if (f.fbq) return; n = f.fbq = function () {
                 n.callMethod ?
-                n.callMethod.apply(n, arguments) : n.queue.push(arguments)
+                    n.callMethod.apply(n, arguments) : n.queue.push(arguments)
             };
             if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0';
             n.queue = []; t = b.createElement(e); t.async = !0;
@@ -339,7 +376,7 @@
 
             <p>Tid: 10.00.</p>
 
-            <p>Max antal bebisar: 10.</p>
+            <p>Max antal deltagare: 10.</p>
 
 
             <p>Pris: <s style="color: red;">1150 kr</s></p>
@@ -388,7 +425,49 @@
                     <summary>Vad händer om jag blir hungrig?</summary>
                     <p>Efter dansen tänkte jag föreslå att alla som vill kan äta brunch/lunch/fika på Färgfabriken!</p>
                 </details>
+
+                <details>
+                    <summary>Det låter intressant, men jag vet inte riktigt vad som händer i januari än.</summary>
+                    <p>Helt förståeligt! Om du vill kan du skriva upp dig på min intresselista här så
+                        skickar jag en påminnelse när det närmar sig.</p>
+
+                    <!-- Kit form 7955640 (intresselista) -->
+                    <form id="interest-form" class="interest-form"
+                        action="https://app.kit.com/forms/7955640/subscriptions" method="post">
+                        <input type="email" name="email_address" placeholder="Din mejladress" autocomplete="email"
+                            aria-label="Din mejladress" required>
+                        <button type="submit">Ja tack, jag är intresserad</button>
+                    </form>
+                    <p id="interest-done" hidden>Vad kul, jag hör av mig!</p>
+                </details>
             </div>
+
+            <script>
+                (function () {
+                    var form = document.getElementById('interest-form');
+                    var done = document.getElementById('interest-done');
+                    form.addEventListener('submit', async function (e) {
+                        e.preventDefault();
+                        var button = form.querySelector('button');
+                        button.disabled = true;
+                        try {
+                            var res = await fetch(form.action, {
+                                method: 'POST',
+                                body: new FormData(form),
+                                headers: { Accept: 'application/json' }
+                            });
+                            var json = await res.json();
+                            if (json.status !== 'success') throw new Error(json.status);
+                            form.hidden = true;
+                            done.hidden = false;
+                            if (window.dansakutenTrack) dansakutenTrack('Lead');
+                        } catch (err) {
+                            // Kit wants a captcha or the request was blocked: let Kit's own page finish it
+                            form.submit();
+                        }
+                    });
+                })();
+            </script>
         </div>
     </div>
     <div></div>

@@ -1,5 +1,5 @@
-// Sends ViewContent (after 20 s on the page) and InitiateCheckout (click on a
-// sign-up form link) to both the Meta Pixel and the Conversions API endpoint,
+// Sends ViewContent (after 20 s on the page), InitiateCheckout (click on a
+// sign-up form link) and Lead (via dansakutenTrack, on interest-list sign-up) to both the Meta Pixel and the Conversions API endpoint,
 // with a shared event_id so Meta deduplicates them.
 (function () {
     var ENDPOINT = 'https://pianopetter.com/dansakuten-capi.php';
@@ -45,6 +45,9 @@
             fetch(ENDPOINT, { method: 'POST', body: blob, keepalive: true, mode: 'no-cors' });
         }
     }
+
+    // For page scripts, e.g. dansakutenTrack('Lead') after a form sign-up
+    window.dansakutenTrack = track;
 
     setTimeout(function () { track('ViewContent'); }, 20000);
 
